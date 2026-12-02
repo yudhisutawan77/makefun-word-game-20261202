@@ -1,0 +1,120 @@
+/* Vowel Thief — warm paper, big ink letters, feedback you can read at a glance.
+   Green = right letter, right place. Amber = in the word, wrong place.
+   Grey = not in the word. Purple = a stolen vowel, recovered. */
+:root {
+  --paper: #fdf6e3;
+  --ink: #2b2118;
+  --card: #fffdf6;
+  --line: #e3d5b8;
+  --hit: #3d9b4f;
+  --hit-ink: #ffffff;
+  --near: #e8a13a;
+  --near-ink: #ffffff;
+  --miss: #b9b2a4;
+  --miss-ink: #ffffff;
+  --given: #2b2118;
+  --stolen: #f3ead3;
+  --recovered: #7b5ea7;
+  --accent: #b3402e;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  display: flex;
+  justify-content: center;
+  padding: 24px 12px 40px;
+}
+#app { width: 100%; max-width: 640px; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.card {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 28px 28px 24px;
+  box-shadow: 0 4px 0 var(--line);
+}
+.kicker { letter-spacing: .18em; font-size: 12px; color: var(--accent); margin: 0 0 6px; font-weight: bold; }
+h1 { font-size: 52px; line-height: .95; margin: 0 0 10px; letter-spacing: .02em; }
+h1 .pts { font-size: 22px; color: var(--accent); }
+.tagline { font-size: 19px; line-height: 1.45; margin: 0 0 14px; font-style: italic; }
+.meta { font-size: 15px; color: #6b5d49; }
+.hint { font-size: 13px; color: #8a7c64; text-align: center; }
+
+.tiles { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 14px 0; }
+.tile {
+  width: 46px; height: 52px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 28px; font-weight: bold; font-family: 'Courier New', monospace;
+  border: 2px solid var(--ink); border-radius: 8px; background: #fff;
+}
+.tile.given { background: var(--given); color: #fff; }
+.tile.stolen { background: var(--stolen); border-style: dashed; border-color: #b39d6e; }
+.tile.recovered { background: var(--recovered); color: #fff; }
+.tile.hit { background: var(--hit); border-color: var(--hit); color: var(--hit-ink); }
+.tile.near { background: var(--near); border-color: var(--near); color: var(--near-ink); }
+.tile.miss { background: var(--miss); border-color: var(--miss); color: var(--miss-ink); }
+.demo-tiles { margin: 18px 0 4px; }
+.demo-caption { text-align: center; font-size: 16px; margin: 0 0 10px; }
+
+.howto { font-size: 16px; line-height: 1.55; padding-left: 22px; margin: 12px 0 16px; }
+.howto li { margin-bottom: 8px; }
+.sw { display: inline-block; padding: 1px 8px; border-radius: 6px; color: #fff; font-weight: bold; }
+.sw.hit { background: var(--hit); }
+.sw.near { background: var(--near); }
+.sw.miss { background: var(--miss); }
+
+.big-btn {
+  display: block; width: 100%;
+  font-family: inherit; font-size: 20px; font-weight: bold;
+  background: var(--accent); color: #fff;
+  border: none; border-radius: 10px; padding: 14px 18px; margin-top: 16px;
+  cursor: pointer;
+}
+.big-btn:hover { filter: brightness(1.08); }
+.big-btn.small { width: auto; margin-top: 0; padding: 12px 20px; }
+
+.topbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+.brand { font-weight: bold; font-size: 18px; margin-right: auto; }
+.pill { background: #f3ead3; border: 1px solid var(--line); border-radius: 20px; padding: 4px 12px; font-size: 14px; }
+.pill.score { background: #ffe9a8; font-weight: bold; }
+.tier { margin: 2px 0 0; font-size: 14px; color: #6b5d49; }
+.clue { font-size: 22px; font-style: italic; text-align: center; margin: 14px 0 6px; line-height: 1.4; }
+.history { min-height: 10px; }
+.guess-row { margin: 8px 0; }
+.message { text-align: center; font-size: 16px; min-height: 24px; margin: 10px 0; }
+
+.input-row { display: flex; gap: 10px; justify-content: center; margin: 6px 0 12px; }
+#guess-input {
+  font-family: 'Courier New', monospace; font-size: 26px; font-weight: bold;
+  text-transform: uppercase; text-align: center; letter-spacing: .3em;
+  width: 280px; padding: 10px 8px; border: 2px solid var(--ink); border-radius: 10px;
+  background: #fff;
+}
+.keyboard { margin: 4px 0 12px; }
+.key-row { display: flex; gap: 5px; justify-content: center; margin-bottom: 5px; }
+.key {
+  font-family: inherit; font-size: 15px; font-weight: bold;
+  min-width: 34px; height: 40px; padding: 0 6px;
+  background: #fff; border: 1.5px solid var(--line); border-radius: 7px; cursor: pointer;
+}
+.key:hover { background: #f3ead3; }
+.key.wide { min-width: 74px; }
+.reveal-btn {
+  display: block; margin: 0 auto;
+  font-family: inherit; font-size: 15px;
+  background: #efe6ff; border: 1.5px solid var(--recovered); color: #4a3670;
+  border-radius: 9px; padding: 9px 16px; cursor: pointer;
+}
+.reveal-btn:disabled { opacity: .45; cursor: default; }
+
+.recap { list-style: none; padding: 0; margin: 16px 0; }
+.recap li { display: flex; gap: 10px; align-items: baseline; padding: 7px 2px; border-bottom: 1px solid var(--line); font-size: 15px; }
+.end-word { font-family: 'Courier New', monospace; font-weight: bold; letter-spacing: .08em; min-width: 130px; }
+.end-clue { color: #6b5d49; font-style: italic; }
+.end-mark { margin-left: auto; font-weight: bold; }
+.end-mark.yes { color: var(--hit); }
+.end-mark.no { color: var(--accent); }
